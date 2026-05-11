@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE — Premium Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ─── TOAST ─────────────────────────────────────────────────────────── -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ─── NAVBAR ────────────────────────────────────────────────────────── -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="navigate('home')">LUXE</a>
+      <nav class="nav-links">
+        <a onclick="navigate('home')">Shop</a>
+        <a onclick="navigate('shop')">Collections</a>
+        <a onclick="navigate('about')">About</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input id="navSearch" type="text" placeholder="Search..." onkeydown="if(event.key==='Enter') doSearch()" />
+          <button onclick="doSearch()">⌕</button>
+        </div>
+        <button class="icon-btn" onclick="navigate('wishlist')" title="Wishlist">♡</button>
+        <button class="icon-btn cart-btn" onclick="toggleCart()" title="Cart">
+          <span>🛍</span><span id="cartBadge" class="badge hidden">0</span>
+        </button>
+        <div id="authArea">
+          <button class="btn btn-outline" onclick="navigate('login')">Login</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── SIDE CART ─────────────────────────────────────────────────────── -->
+  <div id="cartOverlay" class="overlay hidden" onclick="toggleCart()"></div>
+  <aside id="sideCart" class="side-cart">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button class="icon-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartFooter" class="cart-footer hidden">
+      <div class="cart-total">
+        <span>Total</span><span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary full" onclick="navigate('checkout')">Checkout</button>
+      <button class="btn btn-ghost full" onclick="toggleCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────────────────────── -->
+  <main id="app"></main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">LUXE</div>
+        <p>Curated premium products for the discerning shopper. Quality over quantity, always.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a onclick="navigate('shop','Electronics')">Electronics</a>
+        <a onclick="navigate('shop','Fashion')">Fashion</a>
+        <a onclick="navigate('shop','Home & Office')">Home</a>
+        <a onclick="navigate('shop','Sports')">Sports</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get exclusive offers and new arrivals.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" />
+          <button class="btn btn-primary" onclick="showToast('Subscribed! 🎉','success')">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 LUXE. All rights reserved.</span>
+      <span>Made with ♥ for great shopping</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
